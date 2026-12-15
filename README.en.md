@@ -40,8 +40,8 @@
 ### Option 1: Prebuilt Binaries (Recommended)
 
 Download from [GitHub Releases (`v2.3.2`)](https://github.com/phanngochai72340-star/feiye-wardrobe/releases/tag/v2.3.2):
-- **`绯夜·安装程序_2.3.2.exe`** — Single-file graphical installer with SHA-256 verification, rollback, Explorer context menu ("Open in Feiye Terminal"), and safe uninstaller.
-- **`绯夜·Windows桌面版.zip`** — Portable archive containing 43 runtime files; extract and launch `绯夜.exe`.
+- **`Feiye-Setup-2.3.2-win-x64.exe`** — Single-file graphical installer with SHA-256 verification, rollback, Explorer context menu ("Open in Feiye Terminal"), and safe uninstaller.
+- **`Feiye-Portable-2.3.2-win-x64.zip`** — Portable archive containing 43 runtime files; extract and launch `绯夜.exe`.
 
 ### Option 2: Build from Source
 
