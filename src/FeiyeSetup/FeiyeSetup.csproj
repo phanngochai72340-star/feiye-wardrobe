@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>FeiyeSetup</AssemblyName>
+    <Product>绯夜安装程序</Product>
+    <Version>2.3.2</Version>
+    <Company>绯夜</Company>
+    <DebugType>none</DebugType>
+    <ApplicationManifest>..\Feiye\app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('..\Feiye\Feiye.ico')">..\Feiye\Feiye.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="legacy230.txt" LogicalName="legacy230" />
+    <EmbeddedResource Include="release.txt" LogicalName="release" />
+  </ItemGroup>
+</Project>

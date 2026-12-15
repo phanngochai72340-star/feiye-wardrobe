@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' https://music.feiye.invalid; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>绯夜 · 动态衣橱</title>
+<link rel="stylesheet" href="scene.css">
+<link rel="stylesheet" href="site/wardrobe.css">
+<body>
+<div id="stage" aria-hidden="true"></div>
+<div id="ui">
+<header>
+ <div class="signature"><svg viewBox="0 0 54 54" width="41" height="41" fill="none" stroke="currentColor" stroke-width="1.45"><g id="petal"><path d="M27 27C24 21 14 13 27 2C40 13 30 21 27 27Z"/><path d="M27 27C27 20 30 17 27 10"/></g><use href="#petal" transform="rotate(60 27 27)"/><use href="#petal" transform="rotate(120 27 27)"/><use href="#petal" transform="rotate(180 27 27)"/><use href="#petal" transform="rotate(240 27 27)"/><use href="#petal" transform="rotate(300 27 27)"/><circle cx="27" cy="27" r="3" fill="currentColor"/></svg>绯夜</div>
+ <nav aria-label="画面选项">
+  <button id="musicQuick" type="button" title="氛围音乐（点击播放/导入）" aria-label="氛围音乐"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+  <button id="adjust" aria-controls="panel" aria-expanded="false" title="调整画面与音乐"><svg viewBox="0 0 24 24"><path d="M3 7H8M12 7H21M3 17H13M17 17H21"/><circle cx="10" cy="7" r="2.1"/><circle cx="15" cy="17" r="2.1"/></svg><span>画面</span></button>
+  <button id="focus" title="仅看壁纸 (F)" aria-label="仅看壁纸"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+ </nav>
+</header>
+<main>
+ <div class="edition"><span id="mark"></span><i></i><span id="num"></span></div>
+ <h1 id="title">黑天鹅</h1>
+ <p id="note"></p>
+ <div class="rail" id="lineup" role="group" aria-label="切换造型"></div>
+ <div class="transport">
+  <button id="playing" aria-label="暂停"><svg viewBox="0 0 24 24"><path id="playpath" d="M8 5V19M16 5V19"/></svg><span id="playlabel">暂停</span></button>
+  <button id="cycle" aria-pressed="true" title="循环或固定当前造型"><svg viewBox="0 0 24 24"><path d="M3 11V9a4 4 0 0 1 4-4h13l-3-3M21 13v2a4 4 0 0 1-4 4H4l3 3M17 8l3-3M7 16l-3 3"/></svg><span id="autolabel">自动换装</span></button>
+ </div>
+ <p id="warn" role="status" hidden></p>
+</main>
+<footer>
+ <div id="actions">
+  <button class="primary" data-mode="chat"><svg viewBox="0 0 24 24"><path d="M5.5 18C3.3 16.5 2 14.2 2 11.4 2 6.6 6 3 12 3s10 3.6 10 8.4S18 20 12 20c-1.3 0-2.5-.2-3.6-.5L4 21Z"/><path d="M8 11.5h8"/></svg>ChatGPT 桌面</button>
+  <button data-mode="wall"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18V21M4 15l5-5 4 4 3-3 4 4"/></svg>系统桌面</button>
+  <button data-mode="agy" title="一键在下方工作目录启动 Antigravity CLI（按住 Shift 点击可临时选其他目录）">Antigravity CLI</button>
+  <button data-mode="codex" title="一键在下方工作目录启动 Codex CLI（按住 Shift 点击可临时选其他目录）">Codex CLI</button>
+  <button data-mode="claude" title="一键在下方工作目录启动 Claude Code（按住 Shift 点击可临时选其他目录）">Claude Code</button>
+ </div>
+ <div id="workbar">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2 2 0 0 1 5 4.5h4.2l2 2.2H19a2 2 0 0 1 2 2v8.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+  <span class="wlabel">终端目录</span>
+  <select id="workSelect" aria-label="选择终端工作目录" title="点击终端按钮将直接在此目录启动；也可直接把文件夹拖入窗口"></select>
+  <button type="button" id="workPick" title="浏览并切换默认工作目录">更改…</button>
+ </div>
+ <div id="offline" hidden>此页可离线预览。双击成品目录中的「绯夜」程序可应用到桌面与终端。</div>
+</footer>
+<aside id="panel" aria-label="画面设置" hidden>
+ <div class="paneltitle">画面与音乐<button id="close" aria-label="关闭画面设置"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="group">
+  <div class="groupname">构图与光影</div>
+  <label>人物位置<output id="xV"></output><input type="range" min="12" max="88" value="71" id="x"></label>
+  <div class="pills" role="group" aria-label="人物位置预设">
+   <button type="button" data-x="21">靠左</button>
+   <button type="button" data-x="50">居中</button>
+   <button type="button" data-x="71">右侧</button>
+   <button type="button" data-x="82">贴右</button>
+  </div>
+ <div class="grid2">
+  <label>人物比例<output id="sizeV"></output><input type="range" min="75" max="128" value="100" id="size"></label>
+  <label>人物亮度<output id="lightV"></output><input type="range" min="35" max="140" value="100" id="light"></label>
+  <label>背景暗角<output id="vignetteV"></output><input type="range" min="0" max="100" value="45" id="vignette"></label>
+  <label>播放速度<output id="rateV"></output><input type="range" min="0.5" max="1.25" step="0.05" value="1" id="rate"></label>
+ </div>
+ </div>
+ <div class="group">
+  <div class="groupname">动态与氛围</div>
+ <div class="pills speeds" role="group" aria-label="播放速度预设">
+  <button type="button" data-rate="0.75">舒缓 0.75×</button>
+  <button type="button" data-rate="1">标准 1×</button>
+  <button type="button" data-rate="1.2">轻快 1.2×</button>
+ </div>
+  <label>每套循环<output id="roundsV"></output><input type="range" min="1" max="8" value="2" id="rounds"></label>
+ <div class="checks">
+  <label class="check"><input type="checkbox" id="dust" checked>微光浮尘</label>
+  <label class="check" id="syncRow"><input type="checkbox" id="liveSync" checked>实时同步背景</label>
+ </div>
+ </div>
+ <div class="group" id="musicGroup">
+  <div class="groupname">氛围音乐（可拖入音频文件）</div>
+  <div class="mrow">
+   <select id="musicTrack" aria-label="选择氛围音乐"></select>
+   <button type="button" id="musicImport" class="mbtn">导入…</button>
+  </div>
+  <div class="pills mcontrols" role="group" aria-label="音乐播放控制">
+   <button type="button" id="musicPrev" title="上一首">‹</button>
+   <button type="button" id="musicToggle">导入播放</button>
+   <button type="button" id="musicNext" title="下一首">›</button>
+   <button type="button" id="musicLoop" title="切换单曲循环或列表循环">列表</button>
+   <button type="button" id="musicRemove" title="从歌单移除当前曲目">移除</button>
+  </div>
+  <label>音乐音量<output id="musicVolV">45%</output><input type="range" min="0" max="100" value="45" id="musicVol"></label>
+ </div>
+ <div class="group" id="chatGroup">
+  <div class="groupname">ChatGPT 桌面浓度</div>
+  <label>透出强度<output id="strengthV"></output><input type="range" min="12" max="55" value="30" id="strength"></label>
+  <div class="pills" role="group" aria-label="壁纸浓度预设">
+   <button type="button" data-strength="16">16%</button>
+   <button type="button" data-strength="23">23%</button>
+   <button type="button" data-strength="30">30%</button>
+   <button type="button" data-strength="38">38%</button>
+   <button type="button" data-strength="45">45%</button>
+  </div>
+  <div class="checks">
+   <label class="check"><input type="checkbox" id="codexChat">同时应用于 Codex 桌面端</label>
+  </div>
+  <p class="hint">阅读建议 23%，浓度越高，文字越淡。</p>
+ </div>
+ <button id="reset">恢复默认</button>
+ <div id="running" hidden>
+  <button id="applyNow">同步到运行中的背景</button>
+  <button data-stop="chat" hidden>停用聊天背景</button>
+  <button data-stop="wall" hidden>停用桌面壁纸</button>
+ </div>
+</aside>
+</div>
+<div id="dropHint" aria-hidden="true"><div><strong>松开以导入音乐或切换项目目录</strong><small>支持 MP3 / FLAC / WAV / M4A / OGG 或任意本地文件夹</small></div></div>
+<div id="toast" role="status"></div>
+<script src="scene.js"></script>
+<script src="site/wardrobe.js"></script>
+</body></html>

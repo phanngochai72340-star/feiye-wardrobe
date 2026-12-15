@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' https://music.feiye.invalid; object-src 'none'; connect-src 'none'; img-src 'self' data:; base-uri 'none'">
+<title>绯夜 · 终端</title>
+<link rel="stylesheet" href="../scene.css">
+<link rel="stylesheet" href="lib/xterm.css">
+<link rel="stylesheet" href="terminal.css">
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div id="scrim"></div>
+<div id="bar">
+ <strong id="name"></strong><span id="cwd"></span>
+ <div class="tools">
+ <button id="chooseFiles" type="button" aria-label="选文件" title="选择本地文件插入路径，也可直接拖入或 Ctrl+V 粘贴截图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.3 12 19.5a6 6 0 1 1-8.5-8.45l8.3-8.2a4.1 4.1 0 0 1 5.8 5.8L9.3 17a2.15 2.15 0 0 1-3.05-3.05L14 6.3"/></svg><span>选文件</span></button>
+ <button id="chooseFolder" type="button" aria-label="选目录" title="选择本地文件夹插入路径"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2 2 0 0 1 5 4.5h4.2l2 2.2H19a2 2 0 0 1 2 2v8.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>选目录</span></button>
+ <button id="tmusic" type="button" aria-label="氛围音乐" title="播放或导入氛围音乐"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+ <button id="layout" title="调整文字区域宽度">留白</button>
+ <button id="dim" title="切换壁纸明暗">明暗</button>
+ <button id="pause" title="暂停动态壁纸">暂停</button>
+ <button id="prev" title="上一套" aria-label="上一套">‹</button>
+ <button id="look" title="在单套与自动轮换间切换"></button>
+ <button id="next" title="下一套" aria-label="下一套">›</button>
+ <button id="tadjust" aria-controls="tpanel" aria-expanded="false" title="终端与画面设置">设置</button>
+ </div>
+</div>
+<aside id="tpanel" hidden>
+ <div class="thead"><span>终端、画面与音乐</span><button id="tclose" aria-label="关闭">×</button></div>
+ <div class="trow">
+  <span>字体大小</span>
+  <div class="tstep"><button id="fontDown" type="button" aria-label="减小字号">A-</button><output id="tfontV"></output><button id="fontUp" type="button" aria-label="增大字号">A+</button></div>
+ </div>
+ <input type="range" min="11" max="28" value="16" id="tfont" aria-label="字体大小">
+ <label>人物位置<output id="txV"></output><input type="range" min="12" max="88" value="84" id="tx"></label>
+ <div class="tpills" role="group" aria-label="人物左右">
+  <button type="button" data-tx="18">左侧</button>
+  <button type="button" data-tx="84">右侧</button>
+ </div>
+ <label>人物比例<output id="tsizeV"></output><input type="range" min="75" max="128" value="100" id="tsize"></label>
+ <label>人物亮度<output id="tlightV"></output><input type="range" min="35" max="140" value="94" id="tlight"></label>
+ <label>背景暗角<output id="tvigV"></output><input type="range" min="0" max="100" value="45" id="tvig"></label>
+ <label>播放速度<output id="trateV"></output><input type="range" min="0.5" max="1.25" step="0.05" value="1" id="trate"></label>
+ <div class="tpills speeds" role="group" aria-label="播放速度预设">
+  <button type="button" data-rate="0.75">舒缓 0.75×</button>
+  <button type="button" data-rate="1">标准 1×</button>
+  <button type="button" data-rate="1.2">轻快 1.2×</button>
+ </div>
+ <label class="tcheck"><input type="checkbox" id="tdust" checked>微光浮尘</label>
+ <div class="tmgroup">
+  <div class="tmtitle">氛围音乐</div>
+  <div class="tmrow">
+   <select id="musicTrack" aria-label="选择氛围音乐"></select>
+   <button type="button" id="musicImport">导入…</button>
+  </div>
+  <div class="tpills tmctrl">
+   <button type="button" id="musicPrev" title="上一首">‹</button>
+   <button type="button" id="musicToggle">导入播放</button>
+   <button type="button" id="musicNext" title="下一首">›</button>
+   <button type="button" id="musicLoop" title="单曲或列表循环">列表</button>
+   <button type="button" id="musicRemove" title="移除当前曲目">移除</button>
+  </div>
+  <label>音乐音量<output id="musicVolV">45%</output><input type="range" min="0" max="100" value="45" id="musicVol"></label>
+ </div>
+ <div class="tfoot">
+  <button type="button" id="twardrobe">打开衣橱</button>
+  <button type="button" id="treset">恢复默认</button>
+ </div>
+</aside>
+<div id="tty" aria-label="交互式命令行"></div>
+<div id="fileDrop" aria-hidden="true"><div><svg viewBox="0 0 32 32"><path d="M16 21V3M9 10l7-7 7 7M4 18v7a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3v-7"/></svg><strong>松开以插入文件路径</strong><small>支持多选，确认后再按回车</small></div></div>
+<div id="status" hidden role="status"><span id="statusText"></span><button id="trestart" type="button" hidden>重新启动</button></div>
+<script src="../scene.js"></script>
+<script src="lib/xterm.js"></script>
+<script src="lib/addon-fit.js"></script>
+<script src="lib/addon-unicode11.js"></script>
+<script src="terminal.js"></script>
+</body></html>

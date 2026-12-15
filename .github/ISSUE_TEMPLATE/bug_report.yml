@@ -1,0 +1,61 @@
+name: Bug 报告
+description: 反馈程序崩溃、窗口贴合异常、CLI 终端或安装/卸载问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 感谢反馈！请尽量提供清晰的环境信息与复现步骤（请勿在日志中粘贴敏感账号或 API 密钥）。
+  - type: input
+    id: version
+    attributes:
+      label: 绯夜版本与运行方式
+      description: 例如：v2.3.2 安装版 / 便携 ZIP / 源码自行编译
+      placeholder: v2.3.2 安装版
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows 版本与显示器配置
+      description: 例如：Windows 11 24H2 (Build 26200)，单屏 2560×1600 150% DPI
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: 涉及模块
+      options:
+        - 动态衣橱 UI / 画面播放
+        - ChatGPT / Codex 桌面背景 (--chat)
+        - Windows 主屏壁纸 (--wall)
+        - AI CLI 终端 (--agy / --codex / --claude)
+        - 氛围音乐与多窗口接力
+        - 图形化安装 / 原位升级 / 卸载向导
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 启动 ...
+        2. 点击 ...
+        3. 观察到 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为与实际结果
+      placeholder: 简述你期望的结果与实际发生了什么。
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏诊断信息（可选）
+      description: 可附上 `%LOCALAPPDATA%\Feiye\diagnostics.log` 中相关片段（注意隐藏个人路径或用户名）。
+      render: text

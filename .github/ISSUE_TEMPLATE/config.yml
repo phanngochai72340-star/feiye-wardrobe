@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全与隐私说明 (SECURITY.md)
+    url: https://github.com/phanngochai72340-star/feiye-wardrobe/blob/main/SECURITY.md
+    about: 查阅本地零遥测边界、权限说明与私密漏洞反馈指引

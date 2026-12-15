@@ -1,0 +1,48 @@
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.tmp
+dist/
+dist_setup/
+out/
+artifacts/
+
+# Node / frontend tooling
+node_modules/
+npm-debug.log*
+.playwright-cli/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Test & local runtime outputs
+tests/artifacts/
+*.log
+*.log.png
+*.log.drag.png
+*.log.error
+
+# Large local media/model assets & packaged installers (distributed via Releases or downloaded via scripts/pipeline/get_models.py)
+models/
+engines/
+*.gguf
+*.safetensors
+*.onnx
+*.avi
+*.exe
+*.zip
+!src/Feiye/Feiye.ico
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vs/
+.vscode/
+.idea/

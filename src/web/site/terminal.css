@@ -1,0 +1,47 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#101018;color:#f2eff6;font:13px "Microsoft YaHei UI",system-ui,sans-serif;color-scheme:dark;--pad:30%;--shade:.31;--tint:#ebbed6}#scrim{position:absolute;inset:0;background:linear-gradient(90deg,#0c0e17d9,#0c0e1799 calc(100% - var(--pad) - 6%),rgba(12,14,23,var(--shade)) calc(100% - var(--pad) + 13%))}#bar{position:absolute;top:0;left:0;right:0;display:flex;gap:18px;align-items:center;height:46px;padding:0 16px 0 20px;background:#10101ad9;border-bottom:1px solid #fff1;user-select:none}#name{font:600 14px "Segoe UI",sans-serif;color:var(--tint);white-space:nowrap}#cwd{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c6c4cd;font-family:Consolas,monospace;direction:rtl;text-align:left;flex:1;font-size:12px}.tools{display:flex;align-items:center;white-space:nowrap;gap:4px}button{font:inherit;color:#ddd9e5;padding:4px 9px;border:0;border-radius:7px;background:none;cursor:pointer;height:30px}button:hover,button:focus-visible{background:#fff2;color:white}button:disabled,select:disabled{opacity:.42;cursor:default}#look{min-width:92px;color:var(--tint)}#next,#prev{font:20px/1 Georgia;padding:2px 9px}#tty{position:absolute;inset:56px var(--pad) 8px 18px}#tty .xterm{height:100%}#tty .xterm-viewport{background:transparent!important}#status{background:#181923f0;color:#e9e2ea;position:absolute;bottom:8px;left:12px;padding:9px 17px;border-radius:12px}#status[hidden]{display:none}@media(max-width:700px){#cwd{display:none}#bar{padding:0 8px;gap:10px;justify-content:space-between}#tty{left:9px}.tools{gap:0}button{padding:4px 6px}}
+#bg{top:46px}
+#chooseFiles,#chooseFolder,#tmusic{display:inline-flex;align-items:center;gap:6px}
+#tmusic.on{color:var(--tint);background:#ffffff17}
+#chooseFiles svg,#chooseFolder svg,#tmusic svg,#fileDrop svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#fileDrop{display:none;position:absolute;inset:55px 11px 11px;z-index:30;place-items:center;pointer-events:none;border:1.5px dashed var(--tint);border-radius:16px;background:#0c0b18a1;backdrop-filter:blur(5px)}
+body.dropping #fileDrop{display:grid}
+#fileDrop>div{display:grid;justify-items:center;gap:10px;background:#161322eb;color:var(--tint);border:1px solid #fff2;padding:30px 38px;border-radius:17px;box-shadow:0 12px 60px #01010760}
+#fileDrop strong{font-size:18px;color:white;font-weight:500}
+#fileDrop small{font-size:13px;color:#d8d5e4}
+#fileDrop svg{width:34px;height:34px}
+#bar .tools button:focus-visible,#tpanel button:focus-visible,#tpanel select:focus-visible{outline:2px solid var(--tint);outline-offset:1px}
+#status{max-width:calc(100vw - 24px)}
+body:not(.left) #tpanel{left:14px;right:auto}
+@media(max-width:980px){#chooseFiles span,#chooseFolder span{display:none}#bar{gap:9px}.tools{gap:1px}}
+@media(max-width:460px){#bar{gap:2px;padding:0 5px}#bar .tools button{padding-inline:4px;font-size:11px}#bar .tools #look{min-width:54px}#bar #name{font-size:11px}}
+body.left #scrim{transform:scaleX(-1)}
+body.left #tty{right:14px;left:var(--pad)}
+#tpanel{position:absolute;top:54px;right:14px;width:min(308px,90vw);max-height:calc(100vh - 70px);overflow:auto;padding:16px 18px 18px;border-radius:16px;background:#171622eb;backdrop-filter:blur(24px);border:1px solid #fff2;box-shadow:0 20px 52px #05050b8a;z-index:20;scrollbar-width:thin;scrollbar-color:#fff3 transparent}
+#tpanel[hidden]{display:none}
+#tpanel .thead{display:flex;align-items:center;justify-content:space-between;font-weight:600;color:#f7f2f8;margin-bottom:8px;position:sticky;top:-16px;z-index:2;padding:6px 0;background:#191723}
+#tclose{font:18px/1 sans-serif;width:26px;height:26px;padding:0;color:#cfc8d7}
+#tpanel label,.trow{display:block;margin:10px 0 5px;font-size:12.5px;color:#e4ddeb}
+.trow{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.tstep{display:flex;align-items:center;gap:6px}
+.tstep button{height:24px;padding:0 8px;border:1px solid #fff2;background:#ffffff0d;font-size:12px}
+#tpanel output{float:right;color:var(--tint);font-family:Georgia,serif}
+.tstep output{float:none;min-width:34px;text-align:center}
+#tpanel input[type=range]{display:block;width:100%;margin:5px 0 0;accent-color:var(--tint);cursor:pointer}
+.tpills{display:flex;gap:5px;margin:6px 0 8px}
+.tpills button{flex:1;min-width:0;height:26px;padding:0 4px;border:1px solid #ffffff1c;background:#ffffff0c;font-size:11.5px;color:#dcd5e3;white-space:nowrap}
+.tpills button[aria-pressed=true]{background:var(--tint);color:#19121e;border-color:transparent;font-weight:600}
+#tpanel label.tcheck{display:flex;align-items:center;gap:8px;margin:9px 0;cursor:pointer}
+#tpanel input[type=checkbox]{accent-color:var(--tint)}
+#tpanel .speeds button{padding:0 2px;font-size:11.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tmgroup{margin-top:11px;padding-top:10px;border-top:1px solid #ffffff16}
+.tmtitle{font-size:12px;font-weight:600;color:var(--tint);margin-bottom:6px}
+.tmrow{display:flex;gap:6px;margin-bottom:6px}
+.tmrow select{flex:1;min-width:0;height:27px;border-radius:7px;border:1px solid #ffffff22;background:#12101beb;color:#f3eef7;padding:0 6px;font:12px "Microsoft YaHei UI",sans-serif}
+.tmrow button{height:27px;padding:0 10px;border:1px solid #ffffff22;background:#ffffff10;font-size:12px}
+.tfoot{display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff16}
+.tfoot button{flex:1;height:30px;border:1px solid #ffffff20;background:#ffffff0f;font-size:12.5px}
+#status{display:flex;align-items:center;gap:10px;z-index:15}
+#trestart{height:26px;padding:0 10px;border-radius:6px;background:var(--tint);color:#1a131f;font-weight:600;font-size:12px}
+#trestart:hover{filter:brightness(1.08);background:var(--tint);color:#1a131f}
+@media(max-width:520px){#bar{gap:4px}button{font-size:12px;padding:4px 4px}#prev,#next{padding:2px 5px}#look{min-width:68px}#name{font-size:12px}}
+#tty .xterm-viewport{scrollbar-width:none}#tty .xterm-viewport::-webkit-scrollbar{width:0;height:0}#tty .xterm .xterm-scrollable-element>.scrollbar.invisible{opacity:0}#tty .xterm .xterm-scrollable-element>.scrollbar.visible{opacity:.42}#tty .xterm .xterm-scrollable-element>.scrollbar.visible:hover{opacity:.87}

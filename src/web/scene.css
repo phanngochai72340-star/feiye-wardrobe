@@ -1,0 +1,23 @@
+/* 画面只随可用高度缩放，头顶和手臂均留在画框内。 */
+.fy-stage{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:var(--bg,#110f1c);transition:background-color .95s;pointer-events:none;--x:71%;--size:100%;--light:1;--edge:9%;--vig:.45}
+.fy-haze,.fy-dust,.fy-veil{position:absolute;inset:0}
+.fy-wash{position:absolute;left:var(--x);bottom:calc(min(0px,100% - var(--size)) - 2%);height:calc(var(--size) * 1.04);aspect-ratio:2/1;transform:translateX(-50%);width:auto;opacity:0;mask-image:linear-gradient(90deg,transparent 8%,#0003 18%,#000d 29%,black 33%,black 67%,#000d 71%,#0003 82%,transparent 92%);filter:blur(13px) brightness(var(--light));transition:opacity .3s}
+.fy-wash.filled{opacity:1}
+.fy-haze{background:radial-gradient(ellipse 64% 90% at calc(var(--x) + 9%) 40%,var(--rim) 0%,transparent 76%),radial-gradient(ellipse 62% 77% at calc(var(--x) - 14%) 39%,var(--halo) 0%,transparent 82%);filter:brightness(.78);transition:background .9s}
+.fy-person{position:absolute;bottom:min(0px,calc(100% - var(--size)));height:var(--size);aspect-ratio:2/3;left:var(--x);transform:translate3d(-50%,0,0);opacity:0;isolation:isolate;mask-image:linear-gradient(90deg,transparent,#000 var(--edge),#000 calc(100% - var(--edge)),transparent);filter:brightness(var(--light))}
+.fy-small .fy-person{mask-image:linear-gradient(90deg,transparent,#000 var(--edge),#000 calc(100% - var(--edge)),transparent),linear-gradient(transparent,#000 3.1%);mask-composite:intersect}
+.fy-small .fy-wash{mask-image:linear-gradient(90deg,transparent 8%,#0003 18%,#000d 29%,black 33%,black 67%,#000d 71%,#0003 82%,transparent 92%),linear-gradient(transparent,#000 7%);mask-composite:intersect}
+.fy-person img,.fy-person video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.fy-person video{opacity:0}
+.fy-person img[hidden]{display:none!important}
+.fy-person video.ready{opacity:1}
+.fy-person.on{opacity:1}
+.fy-stage::after{content:"";position:absolute;inset:0;opacity:var(--vig);background:radial-gradient(ellipse 76% 94% at var(--x) 39%,transparent 30%,rgba(4,4,12,.44) 76%,rgba(4,4,12,.88) 110%),linear-gradient(transparent 80%,rgba(5,4,10,.52))}
+.fy-veil{opacity:0;background:radial-gradient(ellipse 45% 60% at var(--x) 41%,var(--tone),transparent 86%)}
+.fy-dust{mask-image:radial-gradient(ellipse 14% 56% at var(--x) 47%,transparent,rgba(0,0,0,.18) 64%,#000 142%)}
+.fy-dust i{position:absolute;width:var(--r);height:var(--r);border-radius:100%;background:var(--tone);box-shadow:0 0 calc(var(--r)*2.4) var(--tone);opacity:0;animation:fy-rise var(--t) linear var(--s) infinite}
+.fy-dark .fy-dust{display:none}
+@media(max-aspect-ratio:3/5){.fy-dust{opacity:.6}}
+.fy-pause .fy-dust i{animation-play-state:paused}
+@keyframes fy-rise{0%{opacity:0;transform:translate(0,14vh)}30%,62%{opacity:var(--a)}100%{opacity:0;transform:translate(var(--dx),-38vh)}}
+@media(prefers-reduced-motion:reduce){.fy-stage,.fy-wash{transition:none}.fy-veil,.fy-dust{display:none}}

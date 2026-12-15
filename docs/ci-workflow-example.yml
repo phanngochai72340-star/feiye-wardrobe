@@ -1,0 +1,44 @@
+# GitHub Actions CI 工作流参考模板
+# 如需在 GitHub 上启用自动构建检查，请将本文件复制到 .github/workflows/ci.yml
+# （注意：通过 CLI 推送 .github/workflows/ 需要 GitHub Token 具备 workflow 权限，或可直接在 GitHub 网页端添加）
+
+name: Windows CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-check:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check frontend JavaScript syntax
+        shell: pwsh
+        run: |
+          node --check src/web/scene.js
+          node --check src/web/site/wardrobe.js
+          node --check src/web/site/terminal.js
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build Solution (Feiye, FeiyeSetup, SetupTests, HostTests)
+        shell: pwsh
+        run: dotnet build Feiye.sln -c Release
+
+      - name: Publish single-file app smoke check
+        shell: pwsh
+        run: .\scripts\build.ps1 -WithSetup
